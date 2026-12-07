@@ -70,7 +70,7 @@
     var STEP = 62;         // 每圈間距
     var FLAT = 0.42;       // 橢圓壓扁率（模擬俯視傾角）
     var RINGS = 7;         // 2020–2026
-    var VW = 1120, VH = 760;
+    var VW = 1240, VH = 760;
     var CONTENT_MID = 94;  // 內容（年輪＋根）上下不對稱，置中補償
 
     var fitEl = document.createElement("div");
@@ -80,7 +80,7 @@
     /* --- SVG：有機年輪 --- */
     var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "wheel-svg");
-    svg.setAttribute("viewBox", "-560 -280 1120 760");
+    svg.setAttribute("viewBox", "-620 -280 1240 760");
     svg.setAttribute("aria-hidden", "true");
 
     function wobbleRingPath(rx, ry, seed) {
@@ -133,21 +133,19 @@
     heart.setAttribute("stroke-opacity", "0.45");
     svg.appendChild(heart);
 
-    /* 樹幹＋根：只線條、唔填充；樹幹闊度約年輪直徑 1/4 */
+    /* 樹幹＝最外圈左右兩端向下延伸（同成個年輪等闊），只線條 */
     [
-      "M -130 196 C -128 250 -124 300 -118 340 C -190 375 -270 400 -350 408",
-      "M 130 196 C 128 250 124 300 118 340 C 190 375 270 400 350 408",
-      "M -46 340 C -56 385 -70 430 -90 465",
-      "M 46 340 C 56 385 70 430 90 465",
-      "M 0 340 L 0 470",
-      "M -200 378 C -230 405 -255 420 -285 428",
-      "M 200 378 C 230 405 255 420 285 428"
-    ].forEach(function (d) {
+      "M -482 8 C -480 130 -472 250 -458 340 C -510 374 -555 395 -600 408",
+      "M 482 8 C 480 130 472 250 458 340 C 510 374 555 395 600 408",
+      "M -210 340 C -250 390 -290 425 -340 442",
+      "M 210 340 C 250 390 290 425 340 442",
+      "M 0 340 L 0 470"
+    ].forEach(function (d, i) {
       var ln = document.createElementNS(SVG_NS, "path");
       ln.setAttribute("d", d);
       ln.setAttribute("fill", "none");
       ln.setAttribute("stroke", "var(--wood)");
-      ln.setAttribute("stroke-width", "1.5");
+      ln.setAttribute("stroke-width", i < 2 ? "2" : "1.5");
       ln.setAttribute("stroke-opacity", "0.55");
       ln.setAttribute("stroke-linecap", "round");
       svg.appendChild(ln);
