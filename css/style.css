@@ -398,8 +398,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 760px) {
-  .wheel-stage, .hero-note { display: none; }
-  .wheel-fallback { display: block; }
+  /* 手機照樣顯示年輪，只係縮細＋高度收窄；下面再加文字索引方便快速揀 */
+  .wheel-stage { height: clamp(300px, 44vh, 440px); }
+  .hero-note { padding-bottom: 8px; }
+  .wheel-fallback { display: block; padding-top: 8px; }
   .featured-grid, .rest-grid { grid-template-columns: 1fr; }
   .featured-grid { margin-bottom: 72px; }
   .gallery { grid-template-columns: 1fr; }
@@ -407,6 +409,11 @@ a { color: inherit; text-decoration: none; }
   .about-row .when { font-size: 12.5px; }
   .site-header { padding: 22px var(--pad-x); }
   .works { padding-top: 56px; }
+}
+
+/* 觸控裝置：hover 展開卡冇意義（點擊直接進項目頁） */
+@media (hover: none) {
+  .wn-card { display: none; }
 }
 
 /* ---------- reduced motion ---------- */

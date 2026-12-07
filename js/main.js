@@ -141,7 +141,7 @@
       var w = stage.clientWidth || 1;
       var h = stage.clientHeight || 1;
       fitScale = Math.min(w / (VW + 40), h / (VH + 40), 1.12);
-      fitEl.style.setProperty("--wscale", String(Math.max(0.5, fitScale)));
+      fitEl.style.setProperty("--wscale", String(fitScale));
       svg.querySelectorAll("text").forEach(function (t) {
         t.setAttribute("style", "font: " + (11 / fitScale).toFixed(1) + "px var(--sans); fill: var(--muted); opacity: 0.85;");
       });
