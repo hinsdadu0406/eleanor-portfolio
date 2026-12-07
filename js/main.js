@@ -187,7 +187,7 @@
         var cos = Math.cos(a);
         var d = (sin + 1) / 2;
         /* 用 transform 定位（唔掂 left/top，避免每帧 reflow → 唔卡） */
-        var s = ((0.8 + 0.22 * d) / fitScale).toFixed(3);
+        var s = ((0.9 + 0.16 * d) / fitScale).toFixed(3);
         c.el.style.transform =
           "translate(" + (cos * c.r).toFixed(1) + "px," + (sin * c.r * FLAT).toFixed(1) + "px)" +
           " translate(-50%, -50%) scale(" + s + ")";
@@ -199,7 +199,8 @@
         var ghost = 0;
         if (cos > 0 && Math.abs(sin) < sinLim) ghost = 1 - Math.abs(sin) / sinLim;
         var o = ((0.6 + 0.4 * d) * (1 - 0.62 * ghost)).toFixed(2);
-        if (c._o !== o) { c.el.style.opacity = o; c._o = o; }
+        /* 淡色只套落粒點；展開嘅資料卡保持全黑字、唔受深度影響 */
+        if (c._o !== o) { c.el.style.setProperty("--dot-opacity", o); c._o = o; }
         /* 上半圈嘅節點：資料卡向下展開；下半圈：向上展開 */
         c.el.classList.toggle("flip", sin < 0);
       }
