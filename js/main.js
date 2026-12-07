@@ -106,12 +106,15 @@
       path.setAttribute("stroke-opacity", ri === RINGS - 1 ? "0.7" : String(0.62 - ri * 0.05));
       svg.appendChild(path);
 
-      var label = document.createElementNS(SVG_NS, "text");
-      label.setAttribute("x", rr + 10);
-      label.setAttribute("y", "4");
-      label.textContent = String(2020 + ri);
-      label.setAttribute("style", "font: 11px var(--sans); fill: var(--muted); opacity: 0.85;");
-      svg.appendChild(label);
+      /* 只標最內／最外兩圈，其餘年份留白（避免細螢幕擠埋一齊） */
+      if (ri === 0 || ri === RINGS - 1) {
+        var label = document.createElementNS(SVG_NS, "text");
+        label.setAttribute("x", ri === RINGS - 1 ? rr - 54 : rr + 10);
+        label.setAttribute("y", "4");
+        label.textContent = String(2020 + ri);
+        label.setAttribute("style", "font: 11px var(--sans); fill: var(--muted); opacity: 0.85;");
+        svg.appendChild(label);
+      }
     }
 
     /* 樹心（pith） */
