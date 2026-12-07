@@ -70,7 +70,8 @@
     var STEP = 62;         // 每圈間距
     var FLAT = 0.42;       // 橢圓壓扁率（模擬俯視傾角）
     var RINGS = 7;         // 2020–2026
-    var VW = 1120, VH = 560;
+    var VW = 1120, VH = 760;
+    var CONTENT_MID = 94;  // 內容（年輪＋根）上下不對稱，置中補償
 
     var fitEl = document.createElement("div");
     fitEl.className = "wheel-fit";
@@ -79,7 +80,7 @@
     /* --- SVG：有機年輪 --- */
     var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "wheel-svg");
-    svg.setAttribute("viewBox", "-560 -280 1120 560");
+    svg.setAttribute("viewBox", "-560 -280 1120 760");
     svg.setAttribute("aria-hidden", "true");
 
     function wobbleRingPath(rx, ry, seed) {
@@ -132,6 +133,36 @@
     heart.setAttribute("stroke-opacity", "0.45");
     svg.appendChild(heart);
 
+    /* 極簡樹幹：淡木色填充＋兩條主根，打破「行星環」聯想 */
+    var trunkPath = document.createElementNS(SVG_NS, "path");
+    trunkPath.setAttribute(
+      "d",
+      "M -58 196 C -56 258 -58 300 -64 332 C -104 366 -150 390 -190 400 " +
+      "C -132 398 -82 380 -50 350 L 50 350 C 82 380 132 398 190 400 " +
+      "C 150 390 104 366 64 332 C 58 300 56 258 58 196 Z"
+    );
+    trunkPath.setAttribute("fill", "var(--wood)");
+    trunkPath.setAttribute("fill-opacity", "0.14");
+    trunkPath.setAttribute("stroke", "var(--wood)");
+    trunkPath.setAttribute("stroke-width", "1.2");
+    trunkPath.setAttribute("stroke-opacity", "0.55");
+    svg.appendChild(trunkPath);
+
+    [
+      "M 0 350 C 2 390 -2 430 0 462",
+      "M -96 372 C -110 398 -126 412 -146 420",
+      "M 96 372 C 110 398 126 412 146 420"
+    ].forEach(function (d) {
+      var ln = document.createElementNS(SVG_NS, "path");
+      ln.setAttribute("d", d);
+      ln.setAttribute("fill", "none");
+      ln.setAttribute("stroke", "var(--wood)");
+      ln.setAttribute("stroke-width", "1.2");
+      ln.setAttribute("stroke-opacity", "0.55");
+      ln.setAttribute("stroke-linecap", "round");
+      svg.appendChild(ln);
+    });
+
     fitEl.appendChild(svg);
 
     /* --- 節點：細點（帶編號）＋ hover 展開資料卡 --- */
@@ -161,6 +192,7 @@
       var h = stage.clientHeight || 1;
       fitScale = Math.min(w / (VW + 40), h / (VH + 40), 1.12);
       fitEl.style.setProperty("--wscale", String(fitScale));
+      fitEl.style.marginTop = (-CONTENT_MID * fitScale).toFixed(1) + "px";
       svg.querySelectorAll("text").forEach(function (t) {
         t.setAttribute("style", "font: " + (11 / fitScale).toFixed(1) + "px var(--sans); fill: var(--muted); opacity: 0.85;");
       });

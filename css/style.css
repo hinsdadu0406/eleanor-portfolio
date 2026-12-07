@@ -84,7 +84,7 @@ a { color: inherit; text-decoration: none; }
 
 .wheel-svg {
   position: absolute; left: -560px; top: -280px;
-  width: 1120px; height: 560px;
+  width: 1120px; height: 760px;
   overflow: visible;
 }
 
