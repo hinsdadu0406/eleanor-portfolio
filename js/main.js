@@ -53,7 +53,11 @@
   }
 
   if (fallback) {
-    fallback.innerHTML = SITE.wheel.map(fallbackHTML).join("");
+    /* 年輪按年份圈排；文字索引按項目編號 01→09 排 */
+    var sorted = SITE.wheel.slice().sort(function (a, b) {
+      return Number(a.num) - Number(b.num);
+    });
+    fallback.innerHTML = sorted.map(fallbackHTML).join("");
   }
 
   /* ---------- 年輪 hero（假 3D） ---------- */
