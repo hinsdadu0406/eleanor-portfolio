@@ -26,6 +26,18 @@
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* 由 bfcache 返回上一頁時，個別圖片可能未完成解碼 → 強制重載一次 */
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll("img").forEach(function (img) {
+      if (!img.complete || img.naturalWidth === 0) {
+        var src = img.src;
+        img.src = "";
+        img.src = src;
+      }
+    });
+  });
+
   /* ---------- 手機／降級索引 ---------- */
 
   var fallback = document.querySelector(".wheel-fallback");
