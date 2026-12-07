@@ -133,31 +133,21 @@
     heart.setAttribute("stroke-opacity", "0.45");
     svg.appendChild(heart);
 
-    /* 極簡樹幹：淡木色填充＋兩條主根，打破「行星環」聯想 */
-    var trunkPath = document.createElementNS(SVG_NS, "path");
-    trunkPath.setAttribute(
-      "d",
-      "M -58 196 C -56 258 -58 300 -64 332 C -104 366 -150 390 -190 400 " +
-      "C -132 398 -82 380 -50 350 L 50 350 C 82 380 132 398 190 400 " +
-      "C 150 390 104 366 64 332 C 58 300 56 258 58 196 Z"
-    );
-    trunkPath.setAttribute("fill", "var(--wood)");
-    trunkPath.setAttribute("fill-opacity", "0.14");
-    trunkPath.setAttribute("stroke", "var(--wood)");
-    trunkPath.setAttribute("stroke-width", "1.2");
-    trunkPath.setAttribute("stroke-opacity", "0.55");
-    svg.appendChild(trunkPath);
-
+    /* 樹幹＋根：只線條、唔填充；樹幹闊度約年輪直徑 1/4 */
     [
-      "M 0 350 C 2 390 -2 430 0 462",
-      "M -96 372 C -110 398 -126 412 -146 420",
-      "M 96 372 C 110 398 126 412 146 420"
+      "M -130 196 C -128 250 -124 300 -118 340 C -190 375 -270 400 -350 408",
+      "M 130 196 C 128 250 124 300 118 340 C 190 375 270 400 350 408",
+      "M -46 340 C -56 385 -70 430 -90 465",
+      "M 46 340 C 56 385 70 430 90 465",
+      "M 0 340 L 0 470",
+      "M -200 378 C -230 405 -255 420 -285 428",
+      "M 200 378 C 230 405 255 420 285 428"
     ].forEach(function (d) {
       var ln = document.createElementNS(SVG_NS, "path");
       ln.setAttribute("d", d);
       ln.setAttribute("fill", "none");
       ln.setAttribute("stroke", "var(--wood)");
-      ln.setAttribute("stroke-width", "1.2");
+      ln.setAttribute("stroke-width", "1.5");
       ln.setAttribute("stroke-opacity", "0.55");
       ln.setAttribute("stroke-linecap", "round");
       svg.appendChild(ln);
