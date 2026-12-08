@@ -308,11 +308,13 @@
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt;
         lb.hidden = false;
+        document.body.classList.add("lb-open");
       });
     });
     function closeLb() {
       lb.hidden = true;
       lbImg.src = "";
+      document.body.classList.remove("lb-open");
     }
     lb.addEventListener("click", closeLb);
     document.addEventListener("keydown", function (e) {

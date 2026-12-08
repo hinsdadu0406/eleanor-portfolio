@@ -397,6 +397,9 @@ a { color: inherit; text-decoration: none; }
 
 .lb img { max-width: 92vw; max-height: 90vh; }
 
+/* lightbox 開啟時鎖住底層捲動，避免右邊 scrollbar 現喺深色背景上 */
+body.lb-open { overflow: hidden; }
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 980px) {
