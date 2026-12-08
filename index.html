@@ -14,6 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 結構性 a11y h1：就算 external CSS 被人 cache 住都要正确隐藏 */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
   <script>
     /* 入場動畫：只喺 session 首次、且非 reduced-motion 時播；?replay=1 測試用 */
     (function () {
@@ -37,6 +45,7 @@
   </header>
 
   <main>
+    <h1 class="sr-only">Eleanor Cheng — architecture portfolio, 2020 to 2026</h1>
     <!-- 年輪 hero：每圈一年（2020 內 → 2026 外），卡片釘喺圈上，捲動加速旋轉 -->
     <section class="hero" aria-label="Growth rings — nine projects across seven years">
       <div class="wheel-stage">
@@ -57,13 +66,13 @@
 
       <div class="featured-grid">
         <a class="work-card" href="projects/01-yau-ma-tei-greenewal.html">
-          <div class="img-wrap"><img src="images/projects/01-yau-ma-tei-greenewal/hero.jpg" width="878" height="1069" alt="Aerial render of the Yau Ma Tei Greenewal urban regeneration study"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/01-yau-ma-tei-greenewal/hero.jpg" width="878" height="1069" alt="Aerial render of the Yau Ma Tei Greenewal urban regeneration study"></div>
           <span class="card-num">01</span>
           <span class="card-title">Yau Ma Tei Greenewal</span>
           <p class="card-meta"><span class="card-tag">Professional</span> — 2025 · Hong Kong · WilkinsonEyre (Asia Pacific)</p>
         </a>
         <a class="work-card" href="projects/02-a-journey-of-growth.html">
-          <div class="img-wrap"><img src="images/projects/02-a-journey-of-growth/hero.jpg" width="1600" height="953" alt="Physical model of the Emotional Intelligence School in Tai O"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/02-a-journey-of-growth/hero.jpg" width="1600" height="953" alt="Physical model of the Emotional Intelligence School in Tai O"></div>
           <span class="card-num">02</span>
           <span class="card-title">A Journey of Growth</span>
           <p class="card-meta"><span class="card-tag">Academic</span> — 2025 · Tai O, Hong Kong · ARCH4080</p>
@@ -72,43 +81,43 @@
 
       <div class="rest-grid">
         <a class="work-card" href="projects/03-business-school.html">
-          <div class="img-wrap"><img src="images/projects/03-business-school/hero.jpg" width="1600" height="1131" alt="Interior renders of the Business School campus project"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/03-business-school/hero.jpg" width="1600" height="1131" alt="Interior renders of the Business School campus project"></div>
           <span class="card-num">03</span>
           <span class="card-title">Business School</span>
           <p class="card-meta"><span class="card-tag">Professional</span> — 2026 · WilkinsonEyre (Asia Pacific)</p>
         </a>
         <a class="work-card" href="projects/04-lar-dupla.html">
-          <div class="img-wrap"><img src="images/projects/04-lar-dupla/hero.jpg" width="1600" height="1131" alt="Physical model of the Lar Dupla housing revitalisation in Macau"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/04-lar-dupla/hero.jpg" width="1600" height="1131" alt="Physical model of the Lar Dupla housing revitalisation in Macau"></div>
           <span class="card-num">04</span>
           <span class="card-title">Lar Dupla</span>
           <p class="card-meta"><span class="card-tag">Academic</span> — 2024 · Macau · group project</p>
         </a>
         <a class="work-card" href="projects/05-paper-folding-art-museum.html">
-          <div class="img-wrap"><img src="images/projects/05-paper-folding-art-museum/hero.jpg" width="1600" height="1131" alt="Paper-folding study model for the Art Museum"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/05-paper-folding-art-museum/hero.jpg" width="1600" height="1131" alt="Paper-folding study model for the Art Museum"></div>
           <span class="card-num">05</span>
           <span class="card-title">Paper-folding Art Museum</span>
           <p class="card-meta"><span class="card-tag">Academic</span> — 2023</p>
         </a>
         <a class="work-card" href="projects/06-municipal-service-building.html">
-          <div class="img-wrap"><img src="images/projects/06-municipal-service-building/hero.jpg" width="1600" height="1131" alt="Hand-drawn section of the Municipal Service Building in Shek Tong Tsui"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/06-municipal-service-building/hero.jpg" width="1600" height="1131" alt="Hand-drawn section of the Municipal Service Building in Shek Tong Tsui"></div>
           <span class="card-num">06</span>
           <span class="card-title">Municipal Service Building</span>
           <p class="card-meta"><span class="card-tag">Academic</span> — 2024 · Shek Tong Tsui, Hong Kong</p>
         </a>
         <a class="work-card" href="projects/07-water-house.html">
-          <div class="img-wrap"><img src="images/projects/07-water-house/hero.jpg" width="1600" height="1131" alt="Model photographs of the Water House in Lei Yue Mun"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/07-water-house/hero.jpg" width="1600" height="1131" alt="Model photographs of the Water House in Lei Yue Mun"></div>
           <span class="card-num">07</span>
           <span class="card-title">Water House</span>
           <p class="card-meta"><span class="card-tag">Academic</span> — 2023 · Lei Yue Mun, Hong Kong</p>
         </a>
         <a class="work-card" href="projects/08-450-chair.html">
-          <div class="img-wrap"><img src="images/projects/08-450-chair/hero.jpg" width="1539" height="1088" alt="Photograph of the hand-crafted 450 Chair"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/08-450-chair/hero.jpg" width="1539" height="1088" alt="Photograph of the hand-crafted 450 Chair"></div>
           <span class="card-num">08</span>
           <span class="card-title">450 Chair</span>
           <p class="card-meta"><span class="card-tag">Furniture</span> — 2020 · hand-crafted in Taiwan</p>
         </a>
         <a class="work-card" href="projects/09-house-of-rooms.html">
-          <div class="img-wrap"><img src="images/projects/09-house-of-rooms/hero.jpg" width="1600" height="1131" alt="Placeholder image for House of Rooms"></div>
+          <div class="img-wrap"><img loading="lazy" src="images/projects/09-house-of-rooms/hero.jpg" width="1600" height="1131" alt="Placeholder image for House of Rooms"></div>
           <span class="card-num">09</span>
           <span class="card-title">House of Rooms</span>
           <p class="card-meta"><span class="card-tag">Academic</span> — 2022</p>
