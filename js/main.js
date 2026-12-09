@@ -44,7 +44,7 @@
 
   function fallbackHTML(p) {
     return (
-      '<a href="' + p.url + '" data-reveal>' +
+      '<a href="' + p.url + '">' +
       '<span class="wn-num">' + p.num + "</span>" +
       '<span class="wn-title">' + p.title + "</span>" +
       '<span class="wn-meta">' + p.meta + "</span>" +
