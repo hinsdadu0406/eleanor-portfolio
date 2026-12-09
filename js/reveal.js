@@ -17,11 +17,13 @@
 
   var items = Array.prototype.slice.call(targets);
   var root = document.documentElement;
+  var isTouch = window.matchMedia("(hover: none)").matches || window.innerWidth <= 760;
+  var step = isTouch ? 40 : 60;
 
   /* 先設好每張卡嘅 delay，再一次過打開 js-reveal。
      順序好重要：delay 要喺 class 之前設定，否則第一幀會用 0ms delay。 */
   items.forEach(function (el, i) {
-    el.style.setProperty("--reveal-delay", (i % 3) * 60 + "ms");
+    el.style.setProperty("--reveal-delay", (i % 3) * step + "ms");
   });
   root.classList.add("js-reveal");
 

@@ -494,6 +494,16 @@ html.js-reveal [data-reveal].revealed {
   transform: none;
 }
 
+/* 手機：幅度同時間收細，避免滑動時「突然閃出」嘅不連續感 */
+@media (hover: none), (max-width: 760px) {
+  html.js-reveal [data-reveal] { transform: translateY(8px); }
+  html.js-reveal [data-reveal] {
+    transition:
+      opacity 420ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+      transform 420ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+  }
+}
+
 /* ---------- intro animation ---------- */
 
 html.intro-pending .brand,
