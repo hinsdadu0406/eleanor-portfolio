@@ -100,4 +100,8 @@
   ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (evt) {
     window.addEventListener(evt, finish, { once: true, passive: true });
   });
+
+  /* 安全網：背景 tab／省電模式會節流 rAF，animation.finished 可能永不 resolve，
+     intro-pending 就會永久卡住、成個首頁內容消失。最長 6 秒後強制完成。 */
+  setTimeout(finish, 6000);
 })();
