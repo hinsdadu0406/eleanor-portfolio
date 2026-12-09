@@ -40,15 +40,18 @@
     items.forEach(function (el) { io.observe(el); });
   });
 
-  /* 安全網：極少數情況 IO 被瀏覽器節流（背景 tab／省電模式）而唔 fire。
-     2.5 秒後，仍未 reveal 的元素直接顯示（唔加 transition，避免閃）。 */
+  /* 安全網：極少數情況 IO 被瀏覽器節流而唔 fire。
+     2.5 秒後，只處理「已經喺畫面內」但未 reveal 嘅元素；
+     未入 viewport 嘅元素千祈唔好預先顯示，否則災難性咁消滅成個捲動動畫。 */
   setTimeout(function () {
     items.forEach(function (el) {
-      if (!el.classList.contains("revealed")) {
-        el.style.transition = "none";
-        el.classList.add("revealed");
-        el.style.transition = "";
-      }
+      if (el.classList.contains("revealed")) return;
+      var r = el.getBoundingClientRect();
+      var inView = r.top < window.innerHeight * 0.94 && r.bottom > 0;
+      if (!inView) return;
+      el.style.transition = "none";
+      el.classList.add("revealed");
+      el.style.transition = "";
     });
   }, 2500);
 })();
